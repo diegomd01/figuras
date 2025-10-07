@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Calculadora Geométrica Interactiva</title>
+</head>
+<body>
+
+<div class="nav">
+    <div class="container">
+        <div class="btn" data-section="home">Home</div>
+        <div class="btn" id="contact-btn" data-section="contact">Figuras</div>
+        <div class="btn" data-section="about">Mas</div>
+        <div class="btn" data-section="faq">Contacto</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 60" height="60" width="400" overflow="visible" class="outline">
+            <rect stroke-width="5" fill="transparent" height="60" width="400" y="0" x="0" pathLength="100" class="rect"></rect>
+        </svg>
+    </div>
+</div>
+
+<div id="figuras-menu" class="hidden submenu">
+    <div class="submenu-btn" data-figura="circulo">Círculo</div>
+    <div class="submenu-btn" data-figura="cuadrado">Cuadrado</div>
+    <div class="submenu-btn" data-figura="triangulo">Triángulo</div>
+    <div class="submenu-btn" data-figura="poligono">Polígono</div>
+</div>
+
+<div id="triangulo-menu" class="hidden submenu">
+    <div class="submenu-btn" data-figura="equilatero">Equilátero</div>
+    <div class="submenu-btn" data-figura="isosceles">Isósceles</div>
+    <div class="submenu-btn" data-figura="escaleno">Escaleno</div>
+</div>
+
+<div id="info-figura" class="hidden info-box">
+    <h2 id="figura-title"></h2>
+    <p id="figura-desc"></p>
+    <div id="inputs-container"></div>
+    <button id="calcular-btn" class="hidden">Calcular</button>
+    <p id="resultado"></p>
+</div>
+
+
+<div id="home-section" class="home-section">
+    <h1 class="home-title">¡Bienvenido al Mundo de las Figuras!</h1>
+
+    <div class="figura-info">
+        <h2>Círculo</h2>
+        <div class="figura-img" id="img-circulo"><img src="img/dos.png" alt="Círculo"></div>
+        <p>Un círculo es un conjunto de puntos equidistantes de un punto central. Es la figura más simétrica y perfecta.</p>
+    </div>
+    <div class="figura-info">
+        <h2>Cuadrado</h2>
+        <div class="figura-img" id="img-cuadrado"><img src="img/cero.png" alt="Cuadrado"></div>
+        <p>Un cuadrado tiene 4 lados iguales y 4 ángulos rectos, siendo símbolo de estabilidad y orden.</p>
+    </div>
+    <div class="figura-info">
+        <h2>Triángulo</h2>
+        <div class="figura-img" id="img-triangulo"><img src="img/uno.png" alt="Triángulo"></div>
+        <p>Un triángulo puede ser equilátero, isósceles o escaleno. Es la base de muchas estructuras y fórmulas matemáticas.</p>
+    </div>
+    <div class="figura-info">
+        <h2>Polígono Regular</h2>
+        <div class="figura-img" id="img-poligono"><img src="img/tres.png" alt="Polígono Regular"></div>
+        <p>Un polígono regular tiene todos sus lados y ángulos iguales. Es ideal para patrones y diseño geométrico.</p>
+    </div>
+
+    <section id="more-info-section">
+        <h1 class="about-title">Figuras Geométricas: La Estructura del Universo</h1>
+        <div class="info-card">
+            <h2>El Poder del Círculo</h2>
+            <p>El círculo, sin principio ni fin, simboliza la **eternidad**, la **perfección** y la **unidad**. En la naturaleza, lo vemos en planetas y en la pupila del ojo, demostrando que la curva es la forma más eficiente y armónica.</p>
+        </div>
+        <div class="info-card">
+            <h2>La Estabilidad del Triángulo</h2>
+            <p>Es la forma geométrica más **estable** y rígida. Por eso es la base de la ingeniería moderna: puentes, techos y estructuras de carga. Representa la **trinidad** en muchas culturas (cuerpo, mente y espíritu).</p>
+        </div>
+        <div class="info-card">
+            <h2>El Orden del Cuadrado</h2>
+            <p>Con sus ángulos de $90^{\circ}$, el cuadrado representa el **orden**, la **simetría** y la **estabilidad terrenal**. Es la base de nuestra arquitectura y diseño, brindando un marco de referencia confiable y predecible.</p>
+        </div>
+        <div class="info-card">
+            <h2>La Versatilidad de los Polígonos</h2>
+            <p>Desde el hexágono de las celdas de las abejas (la forma más eficiente de almacenamiento) hasta el pentágono, los polígonos regulares demuestran cómo las matemáticas se aplican para lograr la **máxima eficiencia** y **belleza** en la naturaleza.</p>
+        </div>
+    </section>
+
+    <section id="contact-form-section">
+        <h1 class="about-title">Formulario de Contacto</h1>
+        <form id="contact-form" novalidate>
+            <div class="form-group">
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre..." required>
+                <div id="name-error" class="error-message hidden">El nombre solo puede contener letras y espacios.</div>
+            </div>
+            <div class="form-group">
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="tu.correo@ejemplo.com" required>
+            </div>
+            <div class="form-group">
+                <label for="asunto">Asunto:</label>
+                <input type="text" id="asunto" name="asunto" placeholder="Motivo del contacto..." required>
+            </div>
+            <div class="form-group">
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            <div id="form-status"></div>
+        </form>
+    </section>
+</div>
+
+<footer class="site-footer">
+    <p>&copy; 2025 Héctor Márquez Diego. Todos los derechos reservados.</p>
+    <p>Proyecto de Programación Web.</p>
+</footer>
+
+<script src="js/funciones.js"></script>
+
+</body>
+</html>

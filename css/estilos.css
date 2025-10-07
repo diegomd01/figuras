@@ -1,0 +1,318 @@
+/* --- ESTILOS GENERALES Y FUENTE --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #111;
+    color: #fff;
+}
+
+/* --- ESTILOS DE LA BARRA DE NAVEGACIÓN --- */
+.nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 60px;
+    border-radius: 40px;
+    background: rgba(16, 16, 16, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1000;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    padding: 0.5em;
+    position: relative;
+    width: 100%;
+}
+
+.btn {
+    padding: 0.5em 1.5em;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #e4ae0b;
+}
+
+/* --- ANIMACIÓN SVG DE LA NAVEGACIÓN --- */
+.outline {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.rect {
+    stroke-dashoffset: 5;
+    stroke-dasharray: 0 0 10 40 10 40;
+    transition: 0.5s;
+    stroke: #e4ae0b;
+}
+.container:hover .outline .rect {
+    transition: 999999s;
+    stroke-dashoffset: 1;
+    stroke-dasharray: 0;
+}
+.btn:nth-child(1):hover ~ svg .rect { stroke-dashoffset: 0; stroke-dasharray: 0 2 8 73.3 8 10.7; }
+.btn:nth-child(2):hover ~ svg .rect { stroke-dashoffset: 0; stroke-dasharray: 0 12.6 9.5 49.3 9.5 31.6; }
+.btn:nth-child(3):hover ~ svg .rect { stroke-dashoffset: 0; stroke-dasharray: 0 24.5 8.5 27.5 8.5 55.5; }
+.btn:nth-child(4):hover ~ svg .rect { stroke-dashoffset: 0; stroke-dasharray: 0 34.7 6.9 10.2 6.9 76; }
+.btn:hover ~ .outline .rect {
+    stroke-dashoffset: 0;
+    stroke-dasharray: 0 0 10 40 10 40;
+    transition: 0.5s !important;
+}
+
+/* --- ESTILOS DE SUBMENÚS Y CAJA DE INFORMACIÓN --- */
+.submenu {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    background: rgba(16, 16, 16, 0.9);
+    padding: 10px 20px;
+    border-radius: 10px;
+    z-index: 900;
+}
+.submenu-btn {
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+.submenu-btn:hover { background: #e4ae0b; }
+
+.info-box {
+    position: fixed;
+    top: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 20, 0.95);
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+    z-index: 800;
+    border: 1px solid #333;
+}
+input {
+    width: 80%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+}
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background: #e4ae0b;
+    cursor: pointer;
+    color: #111;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+button:hover { background: #ffd700; }
+.hidden { display: none; }
+
+/* --- ESTILOS DE LA SECCIÓN HOME (TARJETAS PRINCIPALES) --- */
+.home-section {
+    padding: 150px 20px 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+.home-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #e4ae0b;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+.figura-info {
+    background: rgba(30, 30, 30, 0.85);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, background 0.3s;
+}
+.figura-info:hover {
+    transform: scale(1.03);
+    background: rgba(40, 40, 40, 0.95);
+}
+.figura-info h2 {
+    font-size: 2rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+}
+.figura-info p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #fff;
+}
+.figura-img {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 15px;
+    background: #000;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.figura-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* --- ESTILOS PARA LA SECCIÓN DE "MÁS INFORMACIÓN" --- */
+#more-info-section {
+    padding-top: 80px;
+    margin-top: 50px;
+    border-top: 2px solid rgba(228, 174, 11, 0.3);
+}
+.about-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #ffd700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+.info-card {
+    background: rgba(16, 16, 16, 0.95);
+    border: 2px solid #e4ae0b;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    text-align: left;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffd700;
+}
+.info-card h2 {
+    font-size: 1.8rem;
+    color: #e4ae0b;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(228, 174, 11, 0.5);
+    padding-bottom: 10px;
+}
+.info-card p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #ccc;
+}
+/* ===== NUEVOS ESTILOS PARA EL FORMULARIO DE CONTACTO ===== */
+
+#contact-form-section {
+    padding-top: 80px;
+    margin-top: 50px;
+    border-top: 2px solid rgba(228, 174, 11, 0.3);
+}
+
+#contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espacio entre los campos del formulario */
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e4ae0b;
+    box-shadow: 0 0 10px rgba(228, 174, 11, 0.3);
+}
+
+textarea {
+    resize: vertical; /* Permite al usuario cambiar la altura del área de texto */
+}
+
+.submit-btn {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e4ae0b;
+    color: #111;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.submit-btn:hover {
+    background: #ffd700;
+    transform: translateY(-2px);
+}
+
+/* Estilo para los mensajes de error de validación */
+.error-message {
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Estilo para el mensaje de estado del formulario (éxito/error) */
+#form-status {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+.site-footer {
+    width: 100%;
+    text-align: center; /* ¡Esta es la línea clave para centrar el texto! */
+    padding: 40px 20px; /* Espaciado interno (40px arriba/abajo, 20px izq/der) */
+    margin-top: 80px;   /* Espacio que lo separa del formulario de contacto */
+    border-top: 1px solid #333; /* Línea divisoria sutil para un acabado limpio */
+    color: #888;         /* Un color de texto más suave para información secundaria */
+}
+
+.site-footer p {
+    margin: 8px 0;      /* Un pequeño espacio entre las líneas de texto */
+    font-size: 0.9rem;  /* Hacemos la letra un poco más pequeña */
+}
